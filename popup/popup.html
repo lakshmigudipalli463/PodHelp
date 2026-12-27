@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodHelp</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>PodHelp</h1>
+          <p class="subtitle">Podcast Terminology Assistant</p>
+        </div>
+      </div>
+      <label class="switch" title="Turn PodHelp ON or OFF">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-banner" id="status-banner">
+      <span class="dot"></span>
+      <span id="status-msg">PodHelp is OFF</span>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <div class="label">Listening Mode</div>
+          <div class="hint">Auto-detects tough words &amp; saves meanings</div>
+        </div>
+        <select id="mode-select" class="select">
+          <option value="auto">YouTube Captions (Auto)</option>
+          <option value="mic">Live Mic (Speech API)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <span class="label">Saved Dictionary (<span id="dict-count">0</span> words)</span>
+        <div style="display:flex;gap:6px;">
+          <button id="btn-export" class="btn-small" title="Download dictionary.json">Export</button>
+          <button id="btn-clear" class="btn-small" title="Clear saved words">Clear</button>
+        </div>
+      </div>
+
+      <input type="text" id="dict-search" class="input" placeholder="Search words saved from podcasts..." />
+      <div id="dict-list" class="dict-list"></div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
